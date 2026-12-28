@@ -1,0 +1,7 @@
+# empty · 待测目录为空（应红）
+
+复跑命令：python3 scripts/run_matrix.py（空目录当待测应用）
+期望：FAIL（必红）
+实跑：pytest exit=1 通过=0 失败=1 错误=7
+末行：1 failed, 7 errors in 1.18s
+失败用例：test_03_d2_browser_page_and_filters

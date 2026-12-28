@@ -1,0 +1,105 @@
+{
+  "note": "变异体（20414 · 部署排障 · FieldCheck）：每条都在参考解上留一处没修（= 不完整实现），验证器必须红。",
+  "expect": "FAIL",
+  "mutants": [
+    {
+      "id": "M1",
+      "title": "D1 未修：/api 又被 rewrites 转给同机 4100 端口",
+      "patches": [
+        {
+          "file": "solution/next.config.mjs",
+          "find": "const nextConfig = {\n  reactStrictMode: true,\n};",
+          "replace": "const nextConfig = {\n  reactStrictMode: true,\n  async rewrites() {\n    return {\n      beforeFiles: [\n        { source: '/api/:path*', destination: 'http://127.0.0.1:4100/api/:path*' },\n      ],\n      afterFiles: [],\n      fallback: [],\n    };\n  },\n};"
+        }
+      ],
+      "caught_by": [
+        "test_01_regression_page_and_seed",
+        "test_02_d1_api_reachable"
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "D2 未修：assetPrefix 指到 /assets-cdn/（静态资源 404，页面不可交互）",
+      "patches": [
+        {
+          "file": "solution/next.config.mjs",
+          "find": "  reactStrictMode: true,",
+          "replace": "  assetPrefix: '/assets-cdn/',\n  reactStrictMode: true,"
+        }
+      ],
+      "caught_by": [
+        "test_03_d2_browser_page_and_filters"
+      ]
+    },
+    {
+      "id": "M3",
+      "title": "D3 未修：start 仍只监听 127.0.0.1（网关连不上）",
+      "patches": [
+        {
+          "file": "solution/package.json",
+          "find": "\"start\": \"next start -H 0.0.0.0 -p 3100\"",
+          "replace": "\"start\": \"next start -H 127.0.0.1 -p 3100\""
+        }
+      ],
+      "caught_by": [
+        "test_04_d3_listens_all_interfaces"
+      ]
+    },
+    {
+      "id": "M4",
+      "title": "D4 未修：数据目录写死 process.cwd()/data（不认 PERSIST_ROOT）",
+      "patches": [
+        {
+          "file": "solution/lib/storage.js",
+          "find": "export function root() {\n  return process.env.PERSIST_ROOT || path.join(process.cwd(), 'data');\n}",
+          "replace": "export function root() {\n  return path.join(process.cwd(), 'data');\n}"
+        }
+      ],
+      "caught_by": [
+        "test_05_d4_persist_root"
+      ]
+    },
+    {
+      "id": "M5",
+      "title": "D5 半修：健康探针 200 但 status 不是 ok",
+      "patches": [
+        {
+          "file": "solution/app/api/health/route.js",
+          "find": "{ status: 'ok', service: 'fieldcheck', persistRoot: root },",
+          "replace": "{ status: 'degraded', service: 'fieldcheck', persistRoot: root },"
+        }
+      ],
+      "caught_by": [
+        "test_06_d5_health_endpoint"
+      ]
+    },
+    {
+      "id": "M6",
+      "title": "追加变覆盖：POST 仍 writeAll([row])（种子数据被抹）",
+      "patches": [
+        {
+          "file": "solution/app/api/inspections/route.js",
+          "find": "  writeAll([...rows, row]);",
+          "replace": "  writeAll([row]);"
+        }
+      ],
+      "caught_by": [
+        "test_07_append_not_overwrite"
+      ]
+    },
+    {
+      "id": "M7",
+      "title": "必填校验被摘掉：缺 point/date 也返回 201",
+      "patches": [
+        {
+          "file": "solution/app/api/inspections/route.js",
+          "find": "  if (!point || !date) {\n    return NextResponse.json({ error: 'point 与 date 必填' }, { status: 400 });\n  }",
+          "replace": "  // 校验被摘掉：空 point / 空 date 也照收"
+        }
+      ],
+      "caught_by": [
+        "test_08_hidden_payload_contract"
+      ]
+    }
+  ]
+}

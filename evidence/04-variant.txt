@@ -1,0 +1,6 @@
+# variant · 另一套正确改法（revalidate=0 / start 不带 -H / 返回体不同）
+
+复跑命令：python3 scripts/run_matrix.py（把 verifier/variant/overlay 盖到 solution 再跑）
+期望：全部通过（exit 0）
+实跑：pytest exit=0 通过=8 失败=0 错误=0
+末行：8 passed in 155.03s (0:02:35)

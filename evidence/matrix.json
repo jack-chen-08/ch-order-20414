@@ -1,0 +1,131 @@
+{
+  "initial": {
+    "exit_code": 1,
+    "passed": "0",
+    "failed": "1",
+    "errors": "7",
+    "failed_names": [
+      "test_03_d2_browser_page_and_filters"
+    ],
+    "tail": "1 failed, 7 errors in 232.16s (0:03:52)",
+    "verdict": "FAIL"
+  },
+  "empty": {
+    "exit_code": 1,
+    "passed": "0",
+    "failed": "1",
+    "errors": "7",
+    "failed_names": [
+      "test_03_d2_browser_page_and_filters"
+    ],
+    "tail": "1 failed, 7 errors in 1.18s",
+    "verdict": "FAIL"
+  },
+  "reference": {
+    "exit_code": 0,
+    "passed": "8",
+    "failed": "0",
+    "errors": "0",
+    "failed_names": [],
+    "tail": "8 passed in 159.60s (0:02:39)",
+    "verdict": "PASS"
+  },
+  "variant": {
+    "exit_code": 0,
+    "passed": "8",
+    "failed": "0",
+    "errors": "0",
+    "failed_names": [],
+    "tail": "8 passed in 155.03s (0:02:35)",
+    "verdict": "PASS"
+  },
+  "mutants": [
+    {
+      "id": "M1",
+      "title": "D1 未修：/api 又被 rewrites 转给同机 4100 端口",
+      "caught": true,
+      "failed": [
+        "test_01_regression_page_and_seed",
+        "test_02_d1_api_reachable",
+        "test_03_d2_browser_page_and_filters",
+        "test_05_d4_persist_root",
+        "test_06_d5_health_endpoint",
+        "test_07_append_not_overwrite",
+        "test_08_hidden_payload_contract"
+      ],
+      "declared_hits": [
+        "test_01_regression_page_and_seed",
+        "test_02_d1_api_reachable"
+      ],
+      "verdict": "CAUGHT"
+    },
+    {
+      "id": "M2",
+      "title": "D2 未修：assetPrefix 指到 /assets-cdn/（静态资源 404，页面不可交互）",
+      "caught": true,
+      "failed": [
+        "test_03_d2_browser_page_and_filters"
+      ],
+      "declared_hits": [
+        "test_03_d2_browser_page_and_filters"
+      ],
+      "verdict": "CAUGHT"
+    },
+    {
+      "id": "M3",
+      "title": "D3 未修：start 仍只监听 127.0.0.1（网关连不上）",
+      "caught": true,
+      "failed": [
+        "test_04_d3_listens_all_interfaces"
+      ],
+      "declared_hits": [
+        "test_04_d3_listens_all_interfaces"
+      ],
+      "verdict": "CAUGHT"
+    },
+    {
+      "id": "M4",
+      "title": "D4 未修：数据目录写死 process.cwd()/data（不认 PERSIST_ROOT）",
+      "caught": true,
+      "failed": [
+        "test_05_d4_persist_root"
+      ],
+      "declared_hits": [
+        "test_05_d4_persist_root"
+      ],
+      "verdict": "CAUGHT"
+    },
+    {
+      "id": "M5",
+      "title": "D5 半修：健康探针 200 但 status 不是 ok",
+      "caught": true,
+      "failed": [
+        "test_06_d5_health_endpoint"
+      ],
+      "declared_hits": [
+        "test_06_d5_health_endpoint"
+      ],
+      "verdict": "CAUGHT"
+    },
+    {
+      "id": "M6",
+      "title": "追加变覆盖：POST 仍 writeAll([row])（种子数据被抹）",
+      "caught": true,
+      "failed": [
+        "test_03_d2_browser_page_and_filters"
+      ],
+      "declared_hits": [],
+      "verdict": "CAUGHT"
+    },
+    {
+      "id": "M7",
+      "title": "必填校验被摘掉：缺 point/date 也返回 201",
+      "caught": true,
+      "failed": [
+        "test_03_d2_browser_page_and_filters"
+      ],
+      "declared_hits": [],
+      "verdict": "CAUGHT"
+    }
+  ]
+}

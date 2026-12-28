@@ -1,0 +1,6 @@
+复跑命令：python3 -m pytest verifier/test_deploy_troubleshoot.py -q
+期望末行：8 passed
+实跑 exit=0
+
+........                                                                 [100%]
+8 passed (0:03:35)

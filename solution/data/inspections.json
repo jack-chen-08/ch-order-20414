@@ -1,0 +1,5 @@
+[
+  { "id": 1, "point": "空压机 A-01", "area": "一车间", "date": "2026-12-29", "status": "pending" },
+  { "id": 2, "point": "冷却塔 B-02", "area": "动力站", "date": "2026-12-29", "status": "done" },
+  { "id": 3, "point": "配电柜 C-03", "area": "配电间", "date": "2026-12-30", "status": "pending" }
+]

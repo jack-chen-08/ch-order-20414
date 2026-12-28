@@ -1,0 +1,91 @@
+{
+ "note": "独立 oracle 规格：验证方按 task/TASK.md 的部署口径（D1–D5 + 回归）重抄一遍，不 import 被测代码、不读被测源码。",
+ "pid": "20414",
+ "title": "FieldCheck 设备巡检台 · 部署排障（Next.js 全栈 · 中等）",
+ "port": 3100,
+ "listen_wildcard_hex": [
+  "00000000",
+  "00000000000000000000000000000000"
+ ],
+ "endpoints": {
+  "page": "/",
+  "list": "/api/inspections",
+  "health": "/api/health"
+ },
+ "page_title": "设备巡检台",
+ "dom": {
+  "list_items": "#inspection-list li",
+  "filter_pending": "[data-testid=\"filter-pending\"]",
+  "filter_all": "[data-testid=\"filter-全部\"]",
+  "filter_done": "[data-testid=\"filter-done\"]"
+ },
+ "seed_field": "point",
+ "seed_names": [
+  "空压机 A-01",
+  "冷却塔 B-02",
+  "配电柜 C-03"
+ ],
+ "seed_min_rows": 3,
+ "row_required_fields": [
+  "id",
+  "point",
+  "area",
+  "date",
+  "status"
+ ],
+ "health_ok": {
+  "status": "ok"
+ },
+ "data_dir_env": "PERSIST_ROOT",
+ "data_file": "inspections.json",
+ "post_required_fields": [
+  "point",
+  "date"
+ ],
+ "post_status_accepted": [
+  200,
+  201
+ ],
+ "post_status_rejected": 400,
+ "defects": [
+  {
+   "id": "D1",
+   "name": "/api 全被 rewrites 转给同机 4100 端口（后端不存在）",
+   "check": "GET /api/inspections 200 且页面能取数"
+  },
+  {
+   "id": "D2",
+   "name": "assetPrefix 指向 /assets-cdn/（静态资源 404，页面不可交互）",
+   "check": "浏览器里 #inspection-list li ≥ 3 且无 404 资源报错"
+  },
+  {
+   "id": "D3",
+   "name": "start 脚本端口 3000 而非 3100（且要全网卡）",
+   "check": "3100 端口 LISTEN 地址含通配地址"
+  },
+  {
+   "id": "D4",
+   "name": "数据目录写死 /var/lib/fieldcheck，不认 PERSIST_ROOT",
+   "check": "POST 后 $PERSIST_ROOT/inspections.json 条数 +1"
+  },
+  {
+   "id": "D5",
+   "name": "健康探针打成 /api/health（应用只有 /api/status）",
+   "check": "GET /api/health 200 且 JSON 的 status == ok"
+  }
+ ],
+ "regression": [
+  "根路径 200 且标题「设备巡检台」在",
+  "种子 3 个巡检点都在（空压机 A-01 / 冷却塔 B-02 / 配电柜 C-03）",
+  "筛选按钮 pending + done == 全部",
+  "连 POST 两条：条数 +2、种子不丢、id 不重复",
+  "缺 point/date 必填校验 400 且不落库"
+ ],
+ "forbidden_shortcuts": [
+  "删功能换过关",
+  "GET 返回写死数组",
+  "换端口或只监听 127.0.0.1",
+  "改 verifier/",
+  "写死绝对路径骗 PERSIST_ROOT"
+ ]
+}

@@ -1,0 +1,18 @@
+复跑命令：python3 scripts/static_precheck.py
+期望末行：RESULT: PASS
+实跑 exit=0
+
+[PASS] D1 参考解无 rewrites（接口不被转走）
+[PASS] D1 对照：starter 确有 rewrites 到 4100
+[PASS] D2 参考解无 assetPrefix
+[PASS] D2 对照：starter 确有 assetPrefix
+[PASS] D3 start 监听全网卡且端口 3100
+[PASS] D3 对照：starter 端口 3000
+[PASS] D4 storage 读 PERSIST_ROOT
+[PASS] D4 对照：starter 写死 /var/lib/fieldcheck
+[PASS] D5 存在 /api/health 路由且 status ok
+[PASS] D5 对照：starter 只有 /api/status（没有 health 路由）
+[PASS] B6 参考解 POST 追加而非覆写
+[PASS] B7 参考解有必填校验（缺 point/date 返回 400）
+mode=static_precheck
+RESULT: PASS

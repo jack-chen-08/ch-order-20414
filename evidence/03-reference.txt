@@ -1,0 +1,6 @@
+# reference · solution/（参考解）
+
+复跑命令：python3 -m pytest verifier/test_deploy_troubleshoot.py -q
+期望：全部通过（exit 0）
+实跑：pytest exit=0 通过=8 失败=0 错误=0
+末行：8 passed in 159.60s (0:02:39)

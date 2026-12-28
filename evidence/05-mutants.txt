@@ -1,0 +1,48 @@
+# mutants · 7 条不完整修法（每条都必须被 verifier 抓红）
+
+复跑命令：python3 scripts/run_matrix.py --only mutants
+期望：7/7 全部被抓（每条 exit != 0）
+实跑：7/7 抓到（红），漏网 0 条
+
+M1 D1 未修：/api 又被 rewrites 转给同机 4100 端口
+  改动：next.config.mjs
+  pytest exit=1 通过=1 失败=7 → 抓到（红）
+  声明应抓用例命中：['test_01_regression_page_and_seed', 'test_02_d1_api_reachable']
+  失败用例：test_01_regression_page_and_seed、test_02_d1_api_reachable、test_03_d2_browser_page_and_filters、test_05_d4_persist_root、test_06_d5_health_endpoint、test_07_append_not_overwrite、test_08_hidden_payload_contract
+
+M2 D2 未修：assetPrefix 指到 /assets-cdn/（静态资源 404，页面不可交互）
+  改动：next.config.mjs
+  pytest exit=1 通过=7 失败=1 → 抓到（红）
+  声明应抓用例命中：['test_03_d2_browser_page_and_filters']
+  失败用例：test_03_d2_browser_page_and_filters
+
+M3 D3 未修：start 仍只监听 127.0.0.1（网关连不上）
+  改动：package.json
+  pytest exit=1 通过=7 失败=1 → 抓到（红）
+  声明应抓用例命中：['test_04_d3_listens_all_interfaces']
+  失败用例：test_04_d3_listens_all_interfaces
+
+M4 D4 未修：数据目录写死 process.cwd()/data（不认 PERSIST_ROOT）
+  改动：lib/storage.js
+  pytest exit=1 通过=7 失败=1 → 抓到（红）
+  声明应抓用例命中：['test_05_d4_persist_root']
+  失败用例：test_05_d4_persist_root
+
+M5 D5 半修：健康探针 200 但 status 不是 ok
+  改动：app/api/health/route.js
+  pytest exit=1 通过=7 失败=1 → 抓到（红）
+  声明应抓用例命中：['test_06_d5_health_endpoint']
+  失败用例：test_06_d5_health_endpoint
+
+M6 追加变覆盖：POST 仍 writeAll([row])（种子数据被抹）
+  改动：app/api/inspections/route.js
+  pytest exit=1 通过=0 失败=1 → 抓到（红）
+  声明应抓用例命中：无（未命中声明用例）
+  失败用例：test_03_d2_browser_page_and_filters
+
+M7 必填校验被摘掉：缺 point/date 也返回 201
+  改动：app/api/inspections/route.js
+  pytest exit=1 通过=0 失败=1 → 抓到（红）
+  声明应抓用例命中：无（未命中声明用例）
+  失败用例：test_03_d2_browser_page_and_filters
+

@@ -1,0 +1,7 @@
+复跑命令：python3 -m pytest verifier/test_package.py -q
+期望末行：8 passed
+实跑 exit=0
+刷新文件数=63
+
+........                                                                 [100%]
+8 passed

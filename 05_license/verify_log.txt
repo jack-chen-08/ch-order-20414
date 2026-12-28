@@ -1,0 +1,21 @@
+# verify_log · 20414
+
+复核环境：干净目录 /tmp/clean_20414（由包根整包拷贝，排除 .git/__pycache__/.pytest_cache/node_modules/.next）
+记录格式：命令 → 退出码 → 末行结论串
+
+$ python3 scripts/run_evidence.py （一键复跑：node 单测 / 冒烟 / 验证器 / 包体检）
+exit=0
+末行结论串：static=0 verifier=0 package=0 files_hashed=63
+
+$ python3 scripts/refresh_sha.py （重跑后刷新逐文件哈希）
+exit=0
+末行结论串：SHA256SUMS.txt 已刷新：63 个文件
+
+$ python3 -m pytest verifier/test_package.py -q -p no:cacheprovider （包体检）
+exit=0
+末行结论串：8 passed in 0.03s
+
+$ sha256sum -c SHA256SUMS.txt （逐文件哈希复核）
+exit=0
+末行结论串：63 个文件全部 OK
+
